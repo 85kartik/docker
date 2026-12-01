@@ -1,0 +1,66 @@
+docker short note 
+
+
+Docker is basically used to run applications in
+containers without worrying about different system
+environments or dependencies.
+
+Some basic concepts:
+
+Image - A template used to create a container.
+
+Container - An instance of an image where our
+application runs.
+
+Dockerfile - Contains instructions for building
+our own Docker image.
+
+Docker Hub - A place where we can find and
+download Docker images.
+
+Volume - Used to save data even if a container
+is deleted.
+
+Basic commands:
+
+docker --version
+Check the installed Docker version.
+
+docker images
+Check available images.
+
+docker ps
+Show running containers.
+
+docker ps -a
+Show all containers.
+
+docker pull redis
+Download the Redis image.
+
+docker build -t myapp .
+Build our own Docker image.
+
+docker run -p 5000:5000 myapp
+Run the application inside a container.
+
+docker stop <container_id>
+Stop a running container.
+
+docker rm <container_id>
+Remove a container.
+
+docker rmi <image_id>
+Remove an image.
+
+docker logs <container_id>
+Check container logs.
+
+What I understood:
+
+Docker makes development and deployment easier.
+We can run services like Redis and MongoDB without
+installing them directly on our system.
+
+Image = Template
+Container = Instance of that template

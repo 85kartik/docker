@@ -2,19 +2,32 @@
 
 ## Run the Node app with Redis
 
-Run these commands from the repository root:
+From the repository root, run:
+
+```bash
+docker compose up --build -d
+```
+
+Open http://localhost:3000 to see the JSON response. Redis writes its
+append-only log to `/data`, mounted on the named volume `redis-data`.
+
+Run `docker compose down` to remove the containers and keep the Redis data.
+The next `docker compose up -d` reuses the same volume.
+
+### Run with individual Docker commands
 
 ```bash
 docker build -t simple-node-app .
 docker network create node-app-network
-docker run -d --name node-app-redis --network node-app-network redis:7-alpine
+docker volume create node-app-redis-data
+docker run -d --name node-app-redis --network node-app-network -v node-app-redis-data:/data redis:7-alpine redis-server --appendonly yes
 docker run -d --name simple-node-app --network node-app-network -p 127.0.0.1:3000:3000 -e REDIS=redis://node-app-redis:6379 simple-node-app
 ```
 
 Open http://localhost:3000 to see the JSON response. The app container uses
 `node-app-redis` as the Redis hostname because both containers share a network.
 
-To clean up:
+To remove the containers and network while keeping the Redis data:
 
 ```bash
 docker rm -f simple-node-app node-app-redis
